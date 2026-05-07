@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bhjvydcyk74qy"]
+
+[ext_resource type="Script" uid="uid://bguf60lxsil65" path="res://Scripts/main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://h748am832uyt" path="res://Scenes/player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://be8e0u6xtsa2k" path="res://Scenes/mob.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://drw75apg7sgic" path="res://Scenes/hud.tscn" id="4_1bvp3"]
+[ext_resource type="AudioStream" uid="uid://dh404qlqhr2ja" path="res://Game Assets/marceline (instrumental remake)(2).mp3" id="6_5vw27"]
+[ext_resource type="AudioStream" uid="uid://sfkcm7wdvhmh" path="res://Game Assets/gameover.wav" id="6_272bh"]
+[ext_resource type="Texture2D" uid="uid://d24n18vrnhrsl" path="res://Game Assets/Space Background.png" id="7_272bh"]
+
+[sub_resource type="Curve2D" id="Curve2D_ig7tw"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 480, 0, 0, 0, 0, 0, 480, 720, 0, 0, 0, 0, 0, 720, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[node name="Main" type="Node" unique_id=705164408]
+script = ExtResource("1_0xm2m")
+mob_scene = ExtResource("2_h2yge")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2028539561]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_272bh")
+
+[node name="Player" parent="." unique_id=2079213108 instance=ExtResource("1_ig7tw")]
+
+[node name="MobTimer" type="Timer" parent="." unique_id=1206046524]
+wait_time = 0.5
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=1218248256]
+
+[node name="StartTimer" type="Timer" parent="." unique_id=1542267656]
+wait_time = 2.0
+one_shot = true
+
+[node name="StartPosition" type="Marker2D" parent="." unique_id=2021212266]
+position = Vector2(240, 450)
+
+[node name="MobPath" type="Path2D" parent="." unique_id=1951284584]
+curve = SubResource("Curve2D_ig7tw")
+
+[node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath" unique_id=2055931268]
+
+[node name="HUD" parent="." unique_id=2130028629 instance=ExtResource("4_1bvp3")]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1322386948]
+stream = ExtResource("6_5vw27")
+autoplay = true
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="." unique_id=1307605719]
+stream = ExtResource("6_272bh")
+
+[connection signal="hit" from="Player" to="." method="new_game"]
+[connection signal="hit" from="Player" to="." method="game_over"]
+[connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="start_game" from="HUD" to="." method="new_game"]

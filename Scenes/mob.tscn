@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://be8e0u6xtsa2k"]
+
+[ext_resource type="Script" uid="uid://c568dmfdps6jv" path="res://Scripts/mob.gd" id="1_jbnni"]
+[ext_resource type="Texture2D" uid="uid://bgv36odmmteah" path="res://Game Assets/Alien Mine_1.png" id="1_pcqmr"]
+[ext_resource type="Texture2D" uid="uid://b10s2p4oth51u" path="res://Game Assets/Alien Mine_2.png" id="2_jbnni"]
+[ext_resource type="Texture2D" uid="uid://dtkw7c0cd3fxj" path="res://Game Assets/Alien Mine_3.png" id="3_yscv0"]
+[ext_resource type="Texture2D" uid="uid://djtyo3vrtvjhl" path="res://Game Assets/Alien Mine_4.png" id="4_eqsov"]
+[ext_resource type="Texture2D" uid="uid://j71kbdshgvq3" path="res://Game Assets/Asteroid1.png" id="5_wvrms"]
+[ext_resource type="Texture2D" uid="uid://dmlrfoh52ski6" path="res://Game Assets/Asteroid2.png" id="6_h0ign"]
+[ext_resource type="Texture2D" uid="uid://d2vh387a44om2" path="res://Game Assets/Asteroid3.png" id="7_6ak38"]
+[ext_resource type="Texture2D" uid="uid://dpujing3i481j" path="res://Game Assets/Asteroid4.png" id="8_rxhkm"]
+[ext_resource type="Texture2D" uid="uid://drrq4po61o5c8" path="res://Game Assets/Space_Junk1.png" id="9_mhy1y"]
+[ext_resource type="Texture2D" uid="uid://csvp2pyxyfus4" path="res://Game Assets/Space_Junk2.png" id="10_gy8bd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_10kxg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_pcqmr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_jbnni")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_yscv0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_eqsov")
+}],
+"loop": true,
+"name": &"alien_mine",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_wvrms")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_h0ign")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_6ak38")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_rxhkm")
+}],
+"loop": true,
+"name": &"asteroid",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_mhy1y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_gy8bd")
+}],
+"loop": true,
+"name": &"space_junk",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pcqmr"]
+radius = 23.0
+
+[node name="Mob" type="RigidBody2D" unique_id=240889254]
+collision_mask = 0
+gravity_scale = 0.0
+script = ExtResource("1_jbnni")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=991890124 groups=["mobs"]]
+position = Vector2(-7.6293945e-06, 1.0000038)
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_10kxg")
+animation = &"space_junk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1703111983]
+position = Vector2(-4.5776367e-05, 1)
+shape = SubResource("CircleShape2D_pcqmr")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=269136382]
+position = Vector2(-1, 0)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
